@@ -163,7 +163,15 @@ footer{border-top:1px solid var(--line);padding:34px 22px 110px;text-align:cente
 <div id="fc"><div id="fp" hidden><a href="tel:09021385970">Call</a><a href="https://wa.me/2349021385970">WhatsApp</a><button id="fx">Close</button></div><button id="fb">Contact</button></div>
 
 <!-- BOTPRESS: paste the Botpress embed scripts here. The chat bubble sits bottom-right. -->
-
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/a555d9b7-5b37-473c-bc7f-4550e4b6fe2e/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "a555d9b7-5b37-473c-bc7f-4550e4b6fe2e" })
+    )
+</script>
 <script>
 const FORM_URL="https://script.google.com/macros/s/AKfycbxx6DUspQMjHoSzVF1y73eHLdzW58lzuxwcNCQGAd3eZ1niwzlRQIIYT4ZoMntbKpea/exec";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
